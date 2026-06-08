@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200, initial-scale=0.8">
+    <title>Reduciendo Nuestra Huella - Reforestacion</title>
+    <style>
+        /* ===== VARIABLES DE COLOR - PALETA "TIERRA Y RAÍCES" ===== */
+        :root {
+            --verde-principal: #7dcea0;
+            --verde-oscuro: #52be80;
+            --verde-claro: #f2f9f4;
+            --tierra: #a5694f;
+            --tierra-claro: #f9ebdf;
+            --naranja: #d35400;
+            --naranja-hover: #a04000;
+            --azul-noche: #4a4a4a;
+            --blanco: #ffffff;
+            --gris-claro: #f4f1ed;
+            --gris-texto: #34495e;
+            --sombra: 0 4px 15px rgba(165, 105, 79, 0.15);
+            --sombra-hover: 0 8px 25px rgba(165, 105, 79, 0.3);
+        }
+
+        /* ===== ESTILOS GENERALES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            min-width: 1200px;
+            overflow-x: auto;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--verde-claro) 0%, var(--tierra-claro) 100%);
+            color: var(--gris-texto);
+            line-height: 1.6;
+        }
+
+        /* ===== ENCABEZADO ===== */
+        header {
+            background: linear-gradient(135deg, var(--azul-noche) 0%, var(--tierra) 100%);
+            color: var(--blanco);
+            padding: 20px 50px;
+            display: flex;
+            align-items: center;            justify-content: space-between;
+            box-shadow: var(--sombra);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: slideDown 0.5s ease;
+            min-width: 1200px;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-imagen {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid var(--naranja);
+            object-fit: cover;
+            background: var(--blanco);
+            padding: 3px;
+            display: block;
+        }
+
+        .logo h1 {
+            font-size: 1.8em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* ===== MENU DE NAVEGACION ===== */
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        nav ul li {
+            position: relative;
+        }
+        nav ul li a {
+            display: block;
+            padding: 12px 25px;
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 0.95em;
+            white-space: nowrap;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: var(--naranja);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Menu desplegable */
+        nav ul li ul {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-principal));
+            min-width: 220px;
+            border-radius: 0 0 10px 10px;
+            box-shadow: var(--sombra-hover);
+            flex-direction: column;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+
+        nav ul li:hover ul {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        nav ul li ul li {
+            display: block;
+        }
+
+        nav ul li ul li a {            padding: 12px 25px;
+            color: var(--blanco);
+        }
+
+        nav ul li ul li a:hover {
+            background-color: var(--naranja);
+            padding-left: 30px;
+        }
+
+        /* ===== CONTENIDO PRINCIPAL ===== */
+        .contenido {
+            padding: 60px 50px;
+            max-width: 1600px;
+            margin: 0 auto;
+            min-width: 1200px;
+        }
+
+        /* ===== SECCIONES DE TABS ===== */
+        .tab-content {
+            display: none;
+            animation: fadeInContent 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeInContent {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            text-align: center;
+            padding: 100px 60px;
+            background: linear-gradient(135deg, rgba(125, 206, 160, 0.92), rgba(165, 105, 79, 0.92)), 
+                        url('https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?w=1200');
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            color: var(--blanco);
+            margin-bottom: 60px;
+            box-shadow: var(--sombra-hover);
+        }
+
+        .hero h2 {
+            font-size: 3.5em;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);        }
+
+        .hero p {
+            font-size: 1.4em;
+            max-width: 900px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+        .btn-cta {
+            display: inline-block;
+            background-color: var(--naranja);
+            color: var(--blanco);
+            padding: 20px 60px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(211, 84, 0, 0.5);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-cta:hover {
+            background-color: var(--naranja-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(160, 64, 0, 0.7);
+        }
+
+        /* ===== TARJETAS DE INFORMACION ===== */
+        .grid-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            margin-top: 60px;
+        }
+
+        .card {
+            background: var(--blanco);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: var(--sombra);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--verde-principal);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);            box-shadow: var(--sombra-hover);
+        }
+
+        .card.encino { border-top-color: var(--tierra); }
+        .card.agua { border-top-color: #5dade2; }
+        .card.vida { border-top-color: var(--naranja); }
+
+        .card-icon {
+            font-size: 4em;
+            margin-bottom: 25px;
+            color: var(--verde-principal);
+        }
+
+        .card.encino .card-icon { color: var(--tierra); }
+        .card.agua .card-icon { color: #5dade2; }
+        .card.vida .card-icon { color: var(--naranja); }
+
+        .card h3 {
+            color: var(--azul-noche);
+            margin-bottom: 20px;
+            font-size: 1.6em;
+        }
+
+        .card p {
+            font-size: 1.05em;
+            line-height: 1.7;
+        }
+
+        /* ===== IMAGEN CENTRAL ===== */
+        .imagen-principal {
+            display: block;
+            margin: 60px auto;
+            max-width: 100%;
+            width: 900px;
+            border-radius: 20px;
+            box-shadow: var(--sombra-hover);
+            border: 5px solid var(--blanco);
+            transition: transform 0.3s ease;
+        }
+
+        .imagen-principal:hover {
+            transform: scale(1.02);
+        }
+
+        /* ===== DATOS DESTACADOS ===== */
+        .dato-box {
+            background: linear-gradient(135deg, var(--verde-principal), var(--verde-oscuro));
+            color: var(--blanco);
+            padding: 35px;
+            border-radius: 15px;            margin: 50px 0;
+            text-align: center;
+            box-shadow: var(--sombra);
+            font-size: 1.2em;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .dato-box strong {
+            font-size: 1.4em;
+            color: var(--naranja);
+        }
+
+        /* ===== MAPAS ===== */
+        .map-container {
+            background: var(--blanco);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: var(--sombra);
+            margin: 50px 0;
+        }
+
+        .map-container h3 {
+            text-align: center;
+            color: var(--azul-noche);
+            margin-bottom: 50px;
+            font-size: 2.2em;
+        }
+
+        .maps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            margin-bottom: 40px;
+        }
+
+        .map-item {
+            background: var(--gris-claro);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--sombra);
+            transition: transform 0.3s ease;
+        }
+
+        .map-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-hover);
+        }
+        .map-item h4 {
+            background: var(--azul-noche);
+            color: var(--blanco);
+            padding: 18px;
+            margin: 0;
+            text-align: center;
+            font-size: 1.4em;
+        }
+
+        .map-item iframe {
+            width: 100%;
+            height: 450px;
+            border: 0;
+            display: block;
+        }
+
+        .map-info {
+            padding: 25px;
+            background: var(--blanco);
+        }
+
+        .map-info p {
+            margin: 10px 0;
+            color: var(--gris-texto);
+            font-size: 1.05em;
+        }
+
+        .map-info strong {
+            color: var(--verde-oscuro);
+        }
+
+        /* ===== FORMULARIO ===== */
+        .form-container {
+            background: var(--blanco);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: var(--sombra);
+            max-width: 1200px;
+            margin: 50px auto;
+        }
+
+        .form-container h3 {
+            text-align: center;
+            color: var(--azul-noche);
+            margin-bottom: 40px;
+            font-size: 2.2em;
+        }
+
+        .form-container iframe {
+            width: 100%;            min-height: 2000px;
+            border: none;
+            border-radius: 10px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(135deg, var(--azul-noche), var(--tierra));
+            color: var(--blanco);
+            text-align: center;
+            padding: 60px 40px;
+            margin-top: 100px;
+            min-width: 1200px;
+        }
+
+        footer h3 {
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .redes {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            margin: 35px 0;
+            flex-wrap: wrap;
+        }
+
+        .redes a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 1.1em;
+            padding: 15px 35px;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.15);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .redes a:hover {
+            background: var(--naranja);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            margin-top: 45px;
+            font-size: 1em;
+            opacity: 0.95;            line-height: 1.8;
+        }
+
+        /* ===== TITULOS DE SECCION ===== */
+        .section-title {
+            text-align: center;
+            color: var(--azul-noche);
+            margin: 60px 0 40px;
+            font-size: 2.5em;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3em;
+            max-width: 1000px;
+            margin: 0 auto 50px;
+            color: var(--gris-texto);
+        }
+
+        /* Mensaje para usuarios móviles */
+        .desktop-hint {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--naranja);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: var(--sombra-hover);
+            z-index: 10000;
+            font-weight: bold;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(400px); }
+            to { transform: translateX(0); }
+        }
+
+        @media (max-width: 1200px) {
+            .desktop-hint {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mensaje para dispositivos móviles -->    <div class="desktop-hint">
+        📱 Gira tu dispositivo o usa scroll horizontal para ver mejor
+    </div>
+
+    <!-- ENCABEZADO CON LOGO Y MENU -->
+    <header>
+        <div class="logo">
+            <img src="reforestacion.png" alt="Logo EPO 165" class="logo-imagen">
+            <h1>REDUCIENDO NUESTRA HUELLA</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="tab-link active" data-tab="inicio">Inicio</a></li>
+                <li>
+                    <a href="#" class="tab-link" data-tab="aculco">Aculco</a>
+                    <ul>
+                        <li><a href="#" onclick="showLocation('San Lucas Totolmaloya')">San Lucas Totolmaloya</a></li>
+                        <li><a href="#" onclick="showLocation('Ejido Los Ailes')">Ejido Los Ailes</a></li>
+                        <li><a href="#" onclick="showLocation('Cerro de Nado')">Cerro de Nado</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" class="tab-link" data-tab="especies">Especies</a></li>
+                <li><a href="#" class="tab-link" data-tab="calendario">Calendario</a></li>
+                <li><a href="#" class="tab-link" data-tab="mapas">Mapas</a></li>
+                <li><a href="#" class="tab-link" data-tab="formulario">Participa</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido">
+        
+        <!-- TAB: INICIO -->
+        <section id="inicio" class="tab-content active">
+            <!-- HERO SECTION -->
+            <section class="hero">
+                <h2>Reforestamos el Futuro</h2>
+                <p>Unete a la iniciativa de la EPO 165 para restaurar nuestros bosques y proteger el medio ambiente en Aculco, Estado de Mexico.</p>
+                <button class="btn-cta" onclick="switchTab('formulario')">Quiero Participar</button>
+            </section>
+
+            <!-- INFORMACION PRINCIPAL -->
+            <h2 class="section-title">Que es la Reforestacion?</h2>
+            
+            <img src="reforestacion.png" alt="Reforestacion en Aculco" class="imagen-principal">
+            
+            <p class="section-subtitle">
+                La reforestacion es el proceso de plantar arboles en areas donde antes existian bosques 
+                pero que han sido destruidos. En Aculco, plantamos especies nativas como 
+                pino, encino y ocote para restaurar nuestro ecosistema.            </p>
+
+            <!-- DATO IMPORTANTE -->
+            <div class="dato-box">
+                <strong>Sabias que?</strong> Un arbol adulto puede absorber hasta 22 kg de CO2 al ano 
+                y producir oxigeno para 2 personas. Cada arbol cuenta!
+            </div>
+
+            <!-- TARJETAS DE BENEFICIOS -->
+            <div class="grid-info">
+                <div class="card">
+                    <div class="card-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                        </svg>
+                    </div>
+                    <h3>Proteccion del Agua</h3>
+                    <p>Los arboles protegen manantiales como El Limpio y El Chacon, garantizando agua limpia para nuestra comunidad.</p>
+                </div>
+                <div class="card encino">
+                    <div class="card-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                    <h3>Biodiversidad</h3>
+                    <p>Nuestros bosques son hogar de aves, mamiferos e insectos. Reforestar significa proteger la vida silvestre.</p>
+                </div>
+                <div class="card agua">
+                    <div class="card-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"></path>
+                        </svg>
+                    </div>
+                    <h3>Clima Estable</h3>
+                    <p>Los arboles regulan la temperatura, capturan carbono y combaten el cambio climatico desde nuestra region.</p>
+                </div>
+                <div class="card vida">
+                    <div class="card-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 22h20M12 2v20M2 12h20"></path>
+                        </svg>
+                    </div>
+                    <h3>Suelo Fertil</h3>
+                    <p>Las raices previenen la erosion y las hojas que caen enriquecen la tierra para la agricultura.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: ACULCO -->        <section id="aculco" class="tab-content">
+            <div class="hero">
+                <h2>Nuestras Zonas de Reforestacion</h2>
+                <p>Conoce las areas donde estamos trabajando para restaurar los bosques de Aculco</p>
+            </div>
+            
+            <div class="grid-info">
+                <div class="card">
+                    <h3>San Lucas Totolmaloya</h3>
+                    <div style="font-size: 4em; margin: 20px 0; color: var(--verde-principal);">
+                        <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 21h18M5 21V7l8-4 8 4v14M8 21v-9a2 2 0 0 1 4 0v9"></path>
+                        </svg>
+                    </div>
+                    <p><strong>Ubicacion:</strong> Norte de Aculco<br>
+                    <strong>Especies:</strong> Pino y Encino<br>
+                    <strong>Area:</strong> 50 hectareas<br>
+                    Zona de recarga de acuiferos y proteccion de manantiales.</p>
+                </div>
+                <div class="card encino">
+                    <h3>Ejido Los Ailes</h3>
+                    <div style="font-size: 4em; margin: 20px 0; color: var(--tierra);">
+                        <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                    <p><strong>Ubicacion:</strong> Este de Aculco<br>
+                    <strong>Especies:</strong> Ocote y Pino<br>
+                    <strong>Area:</strong> 35 hectareas<br>
+                    Recuperacion de suelos erosionados por actividades agricolas.</p>
+                </div>
+                <div class="card vida">
+                    <h3>Cerro de Nado</h3>
+                    <div style="font-size: 4em; margin: 20px 0; color: var(--naranja);">
+                        <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+                        </svg>
+                    </div>
+                    <p><strong>Ubicacion:</strong> Sur de Aculco<br>
+                    <strong>Especies:</strong> Encino y Madrono<br>
+                    <strong>Area:</strong> 75 hectareas<br>
+                    Proteccion de biodiversidad y corredor biologico.</p>
+                </div>
+            </div>
+
+            <div class="dato-box" style="margin-top: 60px;">
+                <strong>Impacto Actual:</strong> Hemos reforestado mas de 160 hectareas 
+                con la ayuda de 500 voluntarios de la comunidad.
+            </div>
+        </section>
+        <!-- TAB: ESPECIES -->
+        <section id="especies" class="tab-content">
+            <div class="hero">
+                <h2>Especies que Plantamos en Aculco</h2>
+                <p>Conoce los arboles nativos que utilizamos en nuestros proyectos de reforestacion</p>
+            </div>
+            
+            <div class="grid-info">
+                <div class="card">
+                    <h3>Pino</h3>
+                    <div style="font-size: 5em; margin: 20px 0; color: var(--verde-principal);">
+                        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 22h20L12 2z"></path>
+                            <path d="M12 6L5 20h14L12 6z"></path>
+                        </svg>
+                    </div>
+                    <p><strong>Pinus spp.</strong><br>
+                    <strong>Altura:</strong> 25-40m<br>
+                    <strong>Vida:</strong> 300 anos<br>
+                    Ideal para laderas y prevencion de erosion.</p>
+                </div>
+                <div class="card encino">
+                    <h3>Encino</h3>
+                    <div style="font-size: 5em; margin: 20px 0; color: var(--tierra);">
+                        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 2a10 10 0 0 1 10 10"></path>
+                            <path d="M12 12L2 22"></path>
+                        </svg>
+                    </div>
+                    <p><strong>Quercus spp.</strong><br>
+                    <strong>Altura:</strong> 15-25m<br>
+                    <strong>Vida:</strong> 500 anos<br>
+                    Produce bellotas para la fauna local.</p>
+                </div>
+                <div class="card vida">
+                    <h3>Ocote</h3>
+                    <div style="font-size: 5em; margin: 20px 0; color: var(--naranja);">
+                        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+                        </svg>
+                    </div>
+                    <p><strong>Pinus oocarpa</strong><br>
+                    <strong>Altura:</strong> 20-30m<br>
+                    <strong>Crecimiento:</strong> rapido<br>
+                    Resistente al fuego y suelos pobres.</p>
+                </div>
+            </div>
+            <div class="map-container" style="margin-top: 60px;">
+                <h3>Distribucion de Especies</h3>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; text-align: center;">
+                    <div style="background: var(--verde-claro); padding: 30px; border-radius: 10px;">
+                        <h4 style="color: var(--verde-oscuro); margin-bottom: 15px; font-size: 1.4em;">Pino</h4>
+                        <p style="font-size: 1.1em;">Zonas altas y laderas</p>
+                    </div>
+                    <div style="background: var(--tierra-claro); padding: 30px; border-radius: 10px;">
+                        <h4 style="color: var(--tierra); margin-bottom: 15px; font-size: 1.4em;">Encino</h4>
+                        <p style="font-size: 1.1em;">Zonas medias y bajas</p>
+                    </div>
+                    <div style="background: #fef5e7; padding: 30px; border-radius: 10px;">
+                        <h4 style="color: var(--naranja); margin-bottom: 15px; font-size: 1.4em;">Ocote</h4>
+                        <p style="font-size: 1.1em;">Zonas de recuperacion</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: CALENDARIO -->
+        <section id="calendario" class="tab-content">
+            <div class="hero">
+                <h2>Calendario de Actividades</h2>
+                <p>Participa en nuestras jornadas de reforestacion programadas</p>
+            </div>
+
+            <div class="grid-info">
+                <div class="card" style="border-top-color: var(--naranja);">
+                    <h3>Marzo 2026</h3>
+                    <p style="font-size: 1.4em; color: var(--naranja); margin: 25px 0; font-weight: bold;">Jornada de Primavera</p>
+                    <p style="line-height: 2.2; font-size: 1.1em;"><strong>Lugar:</strong> San Lucas Totolmaloya<br>
+                    <strong>Fecha:</strong> 15 de Marzo<br>
+                    <strong>Hora:</strong> 8:00 AM<br>
+                    <strong>Meta:</strong> 1000 arboles</p>
+                </div>
+                <div class="card" style="border-top-color: var(--verde-principal);">
+                    <h3>Abril 2026</h3>
+                    <p style="font-size: 1.4em; color: var(--verde-principal); margin: 25px 0; font-weight: bold;">Dia de la Tierra</p>
+                    <p style="line-height: 2.2; font-size: 1.1em;"><strong>Lugar:</strong> Cerro de Nado<br>
+                    <strong>Fecha:</strong> 22 de Abril<br>
+                    <strong>Hora:</strong> 7:00 AM<br>
+                    <strong>Meta:</strong> 1500 arboles</p>
+                </div>
+                <div class="card" style="border-top-color: var(--tierra);">
+                    <h3>Mayo 2026</h3>
+                    <p style="font-size: 1.4em; color: var(--tierra); margin: 25px 0; font-weight: bold;">Temporada de Lluvias</p>
+                    <p style="line-height: 2.2; font-size: 1.1em;"><strong>Lugar:</strong> Ejido Los Ailes<br>
+                    <strong>Fecha:</strong> 10 de Mayo<br>
+                    <strong>Hora:</strong> 8:00 AM<br>
+                    <strong>Meta:</strong> 2000 arboles</p>                </div>
+            </div>
+
+            <div class="dato-box" style="margin-top: 60px;">
+                <strong>Proxima Jornada:</strong> 15 de Marzo - San Lucas Totolmaloya<br>
+                Inscríbete en el formulario y se parte del cambio!
+            </div>
+        </section>
+
+        <!-- TAB: MAPAS -->
+        <section id="mapas" class="tab-content">
+            <div class="hero">
+                <h2>Mapas de Reforestacion</h2>
+                <p>Explora nuestras zonas de trabajo y areas reforestadas en Aculco</p>
+            </div>
+
+            <div class="map-container">
+                <h3>Ubicaciones de Reforestacion en Aculco</h3>
+                
+                <div class="maps-grid">
+                    <!-- GUNYO -->
+                    <div class="map-item">
+                        <h4>Gunyo Poniente</h4>
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14985.194155619873!2d-99.8638263!3d20.1215891!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d3abb45cdd1a3f%3A0xb49a1510e83995e1!2s50380%20Gunyo%20Poniente%2C%20M%C3%A9x.!5e0!3m2!1ses-419!2smx!4v1776444400577!5m2!1ses-419!2smx" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                        <div class="map-info">
+                            <p><strong>Coordenadas:</strong> 20.1216 N, 99.8638 W</p>
+                            <p><strong>Area reforestada:</strong> 45 hectareas</p>
+                            <p><strong>Arboles plantados:</strong> 13,500</p>
+                        </div>
+                    </div>
+
+                    <!-- SANTA ANA -->
+                    <div class="map-item">
+                        <h4>Santa Ana Matlavat</h4>
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14983.114747050411!2d-99.79043585!3d20.1432786!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d3ac1879dd7149%3A0x6e07e01917a184a!2s50370%20Santa%20Ana%20Matlavat%20Centro%2C%20M%C3%A9x.!5e0!3m2!1ses-419!2smx!4v1776444696938!5m2!1ses-419!2smx" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                        <div class="map-info">
+                            <p><strong>Coordenadas:</strong> 20.1433 N, 99.7904 W</p>
+                            <p><strong>Area reforestada:</strong> 40 hectareas</p>
+                            <p><strong>Arboles plantados:</strong> 12,000</p>
+                        </div>                    </div>
+
+                    <!-- SAN LUCAS -->
+                    <div class="map-item">
+                        <h4>San Lucas Totolmaloya</h4>
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29961.397220480616!2d-99.89090379999999!3d20.168452300000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d3a9de22501035%3A0xc08fc2c70d804c84!2s50396%20San%20Lucas%20Totolmaloya%2C%20M%C3%A9x.!5e0!3m2!1ses-419!2smx!4v1776444800326!5m2!1ses-419!2smx" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                        <div class="map-info">
+                            <p><strong>Coordenadas:</strong> 20.1685 N, 99.8909 W</p>
+                            <p><strong>Area reforestada:</strong> 50 hectareas</p>
+                            <p><strong>Arboles plantados:</strong> 15,000</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dato-box">
+                <strong>Total Reforestado:</strong> 160 hectareas | 48,000 arboles plantados<br>
+                <small>Ultima actualizacion: Abril 2026</small>
+            </div>
+        </section>
+
+        <!-- TAB: FORMULARIO -->
+        <section id="formulario" class="tab-content">
+            <div class="hero">
+                <h2>Unete a la Reforestacion</h2>
+                <p>Registrate para participar en nuestras jornadas de plantacion</p>
+            </div>
+
+            <div class="form-container">
+                <h3>Formulario de Registro</h3>
+                <iframe 
+                    src="https://docs.google.com/forms/d/e/1FAIpQLSeBpG3ZeV9f3vHz2mxPkxd5L7TqWs1VAb9bk0amIJ0LdnttAQ/viewform?embedded=true" 
+                    width="100%" 
+                    height="2200" 
+                    frameborder="0" 
+                    marginheight="0" 
+                    marginwidth="0">
+                    Cargando formulario...
+                </iframe>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER CON REDES SOCIALES -->    <footer>
+        <h3>Siguenos y Unete</h3>
+        <p>Conectate con nuestra comunidad de reforestacion</p>
+        
+        <div class="redes">
+            <a href="https://www.facebook.com" target="_blank">Facebook</a>
+            <a href="https://www.instagram.com" target="_blank">Instagram</a>
+            <a href="https://www.twitter.com" target="_blank">Twitter</a>
+            <a href="https://www.whatsapp.com" target="_blank">WhatsApp</a>
+        </div>
+        
+        <p class="copyright">
+            Copyright 2026 EPO 165 - Reduciendo Nuestra Huella<br>
+            Aculco, Estado de Mexico | Proyecto Escolar de Conciencia Ambiental
+        </p>
+    </footer>
+
+    <!-- SCRIPT PARA INTERACTIVIDAD -->
+    <script>
+        // Funcion para cambiar entre tabs
+        function switchTab(tabName) {
+            // Ocultar todos los contenidos
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remover clase active de todos los links
+            document.querySelectorAll('.tab-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Mostrar el contenido seleccionado
+            const selectedContent = document.getElementById(tabName);
+            if (selectedContent) {
+                selectedContent.classList.add('active');
+            }
+            
+            // Activar el link correspondiente
+            const selectedLink = document.querySelector(`.tab-link[data-tab="${tabName}"]`);
+            if (selectedLink) {
+                selectedLink.classList.add('active');
+            }
+            
+            // Scroll al inicio del contenido
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Event listeners para los links del menu
+        document.querySelectorAll('.tab-link').forEach(link => {
+            link.addEventListener('click', function(e) {                e.preventDefault();
+                const tabName = this.getAttribute('data-tab');
+                switchTab(tabName);
+            });
+        });
+
+        // Funcion para mostrar ubicacion especifica (desde submenu)
+        function showLocation(location) {
+            switchTab('aculco');
+            setTimeout(() => {
+                alert('Mostrando informacion de: ' + location);
+            }, 500);
+        }
+
+        // Animacion de entrada para las tarjetas al hacer scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.5s ease';
+            observer.observe(card);
+        });
+
+        // Inicializar: mostrar inicio por defecto
+        document.addEventListener('DOMContentLoaded', function() {
+            switchTab('inicio');
+        });
+    </script>
+</body>
+</html>
